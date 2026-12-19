@@ -1,0 +1,50 @@
+{
+  "name": "openchamber-basalt",
+  "version": "1.6.5",
+  "description": "Watch and control the local Basalt inference server: model state, VRAM, speed, load/unload and the background service",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.4.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "basalt",
+        "name": "Basalt",
+        "icon": "server",
+        "entry": "panel/index.html",
+        "mobile": true
+      },
+      "statusSection": {
+        "entry": "status/index.html",
+        "source": {
+          "path": "/status",
+          "interval": 5000
+        },
+        "title": "Basalt",
+        "height": 142
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "permissions": {
+          "exec": [
+            "cmd",
+            "wscript"
+          ]
+        }
+      },
+      "opencodePlugin": "plugin"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "^2.4.0",
+    "esbuild": "^0.25.12"
+  }
+}
