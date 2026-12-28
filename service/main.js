@@ -22,8 +22,15 @@ if (!port || !token) {
   process.exit(1);
 }
 
-const DIR = process.env.BASALT_DIR || 'E:\\AI\\Software\\Basalt';
-const BASE = (process.env.BASALT_URL || 'http://127.0.0.1:8080').replace(/\/+$/, '');
+// The host passes only a fixed whitelist of env names to services, so
+// BASALT_DIR/BASALT_URL are also read from basalt.json in the service data dir.
+let extConfig = {};
+try {
+  extConfig = JSON.parse(await readFile(path.join(process.env.OPENCHAMBER_SERVICE_DATA_DIR || '.', 'basalt.json'), 'utf8'));
+} catch { /* no override file */ }
+
+const DIR = process.env.BASALT_DIR || extConfig.basaltDir || 'E:\\AI\\Software\\Basalt';
+const BASE = (process.env.BASALT_URL || extConfig.basaltUrl || 'http://127.0.0.1:8080').replace(/\/+$/, '');
 const SERVICE_VBS = path.join(DIR, 'basalt-service.vbs');
 const STOP_CMD = path.join(DIR, 'stop-basalt.cmd');
 const SERVER_LOG = path.join(DIR, 'logs', 'server.log');
